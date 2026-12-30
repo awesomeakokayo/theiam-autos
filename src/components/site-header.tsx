@@ -27,7 +27,6 @@ const mobileLinks = [
   { label: "How buying works", href: "/how-it-works", index: "04" },
   { label: "Private Garage", href: "/private-garage", index: "05" },
   { label: "Track order", href: "/track", index: "06" },
-  { label: "Design direction", href: "/design", index: "07" },
 ];
 
 export function SiteHeader() {

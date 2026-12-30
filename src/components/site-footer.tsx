@@ -18,7 +18,6 @@ const footerColumns = [
     links: [
       { label: "About Akintunde", href: "/about" },
       { label: "How buying works", href: "/how-it-works" },
-      { label: "Design direction", href: "/design" },
     ],
   },
 ];

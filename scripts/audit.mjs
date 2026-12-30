@@ -13,7 +13,6 @@ const defaultRoutes = [
   "/how-it-works",
   "/private-garage",
   "/track",
-  "/design",
 ];
 const targets = routes.length ? routes : defaultRoutes;
 const axeSource = readFileSync("node_modules/axe-core/axe.min.js", "utf8");

@@ -5,7 +5,7 @@ const base = process.argv[2] ?? "http://localhost:3010";
 const routes = process.argv.slice(3);
 const targets = routes.length
   ? routes
-  : ["/", "/inventory", "/inventory/2024-jac-js6", "/sourcing", "/about", "/how-it-works", "/private-garage", "/track", "/design"];
+  : ["/", "/inventory", "/inventory/2024-jac-js6", "/sourcing", "/about", "/how-it-works", "/private-garage", "/track"];
 const axeSource = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
 const seen = new Map();

@@ -25,7 +25,6 @@ npm run start
 | `/how-it-works` | Reservation-first buying process: enquiry → inspection → reservation → docs → delivery |
 | `/private-garage` | Private Garage email capture (early access to new arrivals) |
 | `/track` | Order tracking demo (`IAM-00241`) showing the stage timeline |
-| `/design` | Gallery Mono design direction board (tokens, type, components, motion, critique) |
 
 ## Prototype status
 

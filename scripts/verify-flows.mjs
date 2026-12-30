@@ -117,6 +117,18 @@ await phone.waitForTimeout(500);
 check("mobile menu closes after navigating", (await phone.locator("#mobile-menu").count()) === 0, phone.url());
 check("mobile menu button resets after navigating", (await phone.getByRole("button", { name: "Open menu" }).count()) === 1, "");
 
+// 9. Design direction page removed from the public site
+await page.goto(base, { waitUntil: "networkidle" });
+check("no link to /design on the page", (await page.locator('a[href="/design"]').count()) === 0, String(await page.locator('a[href="/design"]').count()));
+const homeText = (await page.locator("body").innerText()).toLowerCase();
+check("no 'Design direction' copy on the page", !homeText.includes("design direction"), "");
+const designResponse = await page.request.get(`${base}/design`, { maxRedirects: 0 });
+check("removed /design route returns 404", designResponse.status() === 404, String(designResponse.status()));
+await phone.getByRole("button", { name: "Open menu" }).click();
+await phone.waitForSelector("#mobile-menu");
+check("mobile menu has no Design direction link", (await phone.locator('#mobile-menu a[href="/design"]').count()) === 0, "");
+check("mobile menu lists six links", (await phone.locator("#mobile-menu nav a").count()) === 6, String(await phone.locator("#mobile-menu nav a").count()));
+
 await mobile.close();
 await context.close();
 await browser.close();

@@ -83,7 +83,7 @@ Every page was trimmed: each word and sentence must earn its place. Each page le
 | 3 | Coloured status pills and route decorations introduced a second signal next to the photos | Status pills made monochrome by shape (filled dot vs ring); all route/Stamps switched to ink/mist/white |
 | 4 | Pinned sequence and mobile drawer still carried green-tinted gradients | Neutralised to `#0a0b0d`/`#1f2024 → #0d0e10`; mobile cards rounded, white type |
 | 5 | Secondary text at low opacity (`text-midnight/60`, `text-chalk/70`) risked falling below AA, especially on `chalk-soft` | Replaced with `text-slate` / `text-mist` solids; contrast floor now 5.44:1 |
-| 6 | `/design` still documented the old amber system | Rewritten as the Gallery Mono board (true hex tokens, references, components, motion, critique) |
+| 6 | `/design` still documented the old amber system | Rewritten as the Gallery Mono board; later removed from the public site on request (these notes remain the design record) |
 | 7 | Mobile Private Garage input and vehicle spec underline overflowed / collided | Input now `w-full sm:flex-1`; `.route-rule` no longer stretches; spec meta spacing opened up |
 | 8 | Pluralisation bug in inventory result count ("1 vehicles match") | Fixed singular/plural copy |
 | 9 | Search dock active state drew a harsh rectangular ring inside the pill: the unlayered global `:focus-visible` rule beat Tailwind's focus utilities | Moved the default focus rule into `@layer base` so components can refine it; the active dock field is now a rounded chalk pill with a 2px inset ink frame and ink icon/label, and the dark submit button takes an offset ink ring |
@@ -92,11 +92,11 @@ Every page was trimmed: each word and sentence must earn its place. Each page le
 
 - `npx tsc --noEmit` — clean. `npm run lint` — 0 errors, 0 warnings (fixed one `set-state-in-effect` error in the header by keying menu state to the current pathname; removed an unused helper).
 - `npm run build` — passes; all routes prerender except the dynamic inventory index.
-- axe-core + overflow + console audit on the production build — 10 routes × desktop 1440 / mobile 390 = 20 checks: **0 violations, 0 horizontal overflow, 0 console errors**.
-- Focused colour-contrast axe pass across 9 routes — **0 violations**. (One issue caught and fixed on `/design`: palette swatch captions used mist on white.)
-- Flow script (`scripts/verify-flows.mjs`) on the production build — **23/23**: hero search → inventory URL sync, result count, clear filters, China chip, empty state + reset, Private Garage validation/success, vehicle enquiry validation/success on mobile, track demo lookup and empty lookup error, mobile menu open/scroll-lock/Escape/navigate-close/reset.
+- axe-core + overflow + console audit on the production build — 9 routes × desktop 1440 / mobile 390 = 18 checks: **0 violations, 0 horizontal overflow, 0 console errors**.
+- Focused colour-contrast axe pass across 8 routes — **0 violations**. (The former `/design` board was removed from the public routes; its swatch-caption contrast fix was verified before removal.)
+- Flow script (`scripts/verify-flows.mjs`) on the production build — **28/28**: hero search → inventory URL sync, result count, clear filters, China chip, empty state + reset, Private Garage validation/success, vehicle enquiry validation/success on mobile, track demo lookup and empty lookup error, mobile menu open/scroll-lock/Escape/navigate-close/reset, and removal of the old `/design` route (404, no links or copy left).
 - Search dock focus states checked on desktop and mobile (`scripts/shoot-search-states.mjs`): input, collection select and submit button each show a clear, on-brand ring with no rectangular browser outline.
-- Screenshots archived locally in `shots/` (`gm-*.jpg`, `final-*.jpg`, `search-focus-*.png`); the folder is git-ignored and not part of the deployed app.
+- Screenshots archived locally in `shots/` (`gm-*.jpg`, `search-focus-*.png`); the folder is git-ignored and not part of the deployed app.
 
 ## Still needed before launch
 
