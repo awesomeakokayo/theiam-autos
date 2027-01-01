@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SectionRail } from "@/components/section-rail";
 import { TrackingTimeline } from "@/components/tracking-timeline";
 import { Reveal } from "@/components/ui/reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { buyingSteps, demoOrder } from "@/data/process";
 
 export function BuyingProcess() {
@@ -22,11 +23,15 @@ export function BuyingProcess() {
                 tone="dark"
                 className="border-t border-chalk/15 pt-6"
               />
-              <h1 className="mt-6 font-display text-[clamp(2.9rem,5vw,4.8rem)] font-bold leading-[0.84] tracking-[-0.01em]">
-                From first message
-                <span className="signal-underline block">to delivery.</span>
-              </h1>
             </Reveal>
+            <TextReveal
+              as="h1"
+              className="mt-6 font-display text-[clamp(2.9rem,5vw,4.8rem)] font-bold leading-[0.84] tracking-[-0.01em]"
+              segments={[
+                { text: "From first message" },
+                { text: "to delivery.", block: true, underline: true },
+              ]}
+            />
 
             <div className="mt-10 border-t border-chalk/15">
               {buyingSteps.map((step, index) => (

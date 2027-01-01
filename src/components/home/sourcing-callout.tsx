@@ -2,6 +2,8 @@ import { CarCard } from "@/components/car-card";
 import { SectionRail } from "@/components/section-rail";
 import { Stamp } from "@/components/stamp";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Reveal } from "@/components/ui/reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { cars } from "@/data/cars";
 import { sourcingWhatsApp } from "@/data/site";
 
@@ -38,22 +40,28 @@ export function SourcingCallout() {
           </div>
 
           <div className="shell relative z-10 py-16 lg:py-24">
-            <SectionRail
-              index="01"
-              label="China sourcing"
-              trail="CN → NG → Your door"
-              tone="sodium"
-            />
+            <Reveal>
+              <SectionRail
+                index="01"
+                label="China sourcing"
+                trail="CN → NG → Your door"
+                tone="sodium"
+              />
+            </Reveal>
 
             <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-x-8">
               <div className="lg:col-span-7">
-                <h1 className="font-display text-[clamp(3.5rem,7.2vw,7rem)] font-bold leading-[0.82] tracking-[-0.01em]">
-                  Not on the floor?
-                  <span className="block">We&rsquo;ll find it.</span>
-                </h1>
+                <TextReveal
+                  as="h1"
+                  className="font-display text-[clamp(3.5rem,7.2vw,7rem)] font-bold leading-[0.82] tracking-[-0.01em]"
+                  segments={[
+                    { text: "Not on the floor?", block: true },
+                    { text: "We\u2019ll find it.", block: true },
+                  ]}
+                />
               </div>
 
-              <div className="lg:col-span-5 lg:pt-1">
+              <Reveal delay={0.1} className="lg:col-span-5 lg:pt-1">
                 <p className="max-w-md text-base leading-relaxed text-midnight">
                   New cars, SUVs and trucks, sourced from China to your brief.
                   One clear landed quote.
@@ -78,13 +86,14 @@ export function SourcingCallout() {
                     See sourced vehicles
                   </ButtonLink>
                 </div>
-              </div>
+              </Reveal>
             </div>
 
             <div className="mt-14 grid border-t border-midnight/25 sm:grid-cols-3 lg:mt-16">
-              {steps.map((step) => (
-                <div
+              {steps.map((step, index) => (
+                <Reveal
                   key={step.number}
+                  delay={index * 0.07}
                   className="border-b border-midnight/25 py-6 sm:border-b-0 sm:border-r sm:px-7 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0"
                 >
                   <p className="font-mono text-[0.66rem] font-medium uppercase tracking-[0.16em] text-slate">
@@ -96,7 +105,7 @@ export function SourcingCallout() {
                   <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate">
                     {step.copy}
                   </p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -105,30 +114,40 @@ export function SourcingCallout() {
 
       <section className="bg-chalk-soft py-20 text-midnight lg:py-24">
         <div className="shell">
-          <SectionRail
-            index="02"
-            label="Sourced from China"
-            trail="Built to order"
-            className="border-t border-midnight/15 pt-6"
-          />
+          <Reveal>
+            <SectionRail
+              index="02"
+              label="Sourced from China"
+              trail="Built to order"
+              className="border-t border-midnight/15 pt-6"
+            />
+          </Reveal>
           <div className="mt-7 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="font-display text-[clamp(2.7rem,4.8vw,4.6rem)] font-bold leading-[0.84]">
-              Available to <span className="signal-underline">source.</span>
-            </h2>
-            <ButtonLink href="/inventory" variant="outline" size="sm">
-              Browse all inventory
-            </ButtonLink>
+            <TextReveal
+              as="h2"
+              className="font-display text-[clamp(2.7rem,4.8vw,4.6rem)] font-bold leading-[0.84]"
+              segments={[
+                { text: "Available to" },
+                { text: "source.", underline: true },
+              ]}
+            />
+            <Reveal delay={0.08}>
+              <ButtonLink href="/inventory" variant="outline" size="sm">
+                Browse all inventory
+              </ButtonLink>
+            </Reveal>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:gap-6">
             {sourcedCars.map((car, index) => (
-              <CarCard
-                key={car.slug}
-                car={car}
-                priority={index === 0}
-                aspect="aspect-[16/10]"
-                sizes="(min-width: 640px) 50vw, 100vw"
-              />
+              <Reveal key={car.slug} delay={index * 0.06} className="h-full">
+                <CarCard
+                  car={car}
+                  priority={index === 0}
+                  aspect="aspect-[16/10]"
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                />
+              </Reveal>
             ))}
           </div>
         </div>

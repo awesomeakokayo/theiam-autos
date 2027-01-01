@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PassportMark } from "@/components/stamp";
 import { StatusPill } from "@/components/status-pill";
+import { ImageReveal } from "@/components/ui/image-reveal";
 import { carHref, originStamp, priceLabel, type Car } from "@/data/cars";
 import { cn } from "@/lib/utils";
 
@@ -30,16 +31,18 @@ export function CarCard({
         className="flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-midnight/10 bg-white shadow-[0_1px_2px_rgba(13,14,16,0.04)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-midnight/20 hover:shadow-[0_30px_60px_-34px_rgba(13,14,16,0.45)]"
       >
         <div className={cn("relative overflow-hidden bg-midnight", aspect)}>
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            fill
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : undefined}
-            sizes={sizes}
-            className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-            style={{ objectPosition: cover.position ?? "center" }}
-          />
+          <ImageReveal>
+            <Image
+              src={cover.src}
+              alt={cover.alt}
+              fill
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
+              sizes={sizes}
+              className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
+              style={{ objectPosition: cover.position ?? "center" }}
+            />
+          </ImageReveal>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/35 via-transparent to-midnight/10" />
           <div className="absolute left-3 top-3">
             <PassportMark

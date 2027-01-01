@@ -6,6 +6,7 @@ import { CarCard } from "@/components/car-card";
 import { SectionRail } from "@/components/section-rail";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import {
   cars,
   collectionCopy,
@@ -121,23 +122,32 @@ export function InventoryClient({
   return (
     <div className="bg-chalk-soft pt-[4.5rem] text-midnight lg:pt-20">
       <section className="shell pt-10 lg:pt-14">
-        <SectionRail
-          index="01"
-          label="The Collection"
-          trail="Ibadan · Nigeria"
-          className="border-t border-midnight/15 pt-6"
-        />
+        <Reveal>
+          <SectionRail
+            index="01"
+            label="The Collection"
+            trail="Ibadan · Nigeria"
+            className="border-t border-midnight/15 pt-6"
+          />
+        </Reveal>
         <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <h1 className="font-display text-[clamp(3.5rem,7.6vw,7rem)] font-bold leading-[0.82] tracking-[-0.01em]">
-              The <span className="signal-underline">collection.</span>
-            </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-slate">
-              {copy.intro}
-            </p>
+            <TextReveal
+              as="h1"
+              className="font-display text-[clamp(3.5rem,7.6vw,7rem)] font-bold leading-[0.82] tracking-[-0.01em]"
+              segments={[
+                { text: "The" },
+                { text: "collection.", underline: true },
+              ]}
+            />
+            <Reveal delay={0.08}>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-slate">
+                {copy.intro}
+              </p>
+            </Reveal>
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9 lg:pb-1">
+          <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9 lg:pb-1">
             <dl className="grid grid-cols-3 gap-2.5">
               {[
                 { value: cars.length, label: "Vehicles" },
@@ -157,7 +167,7 @@ export function InventoryClient({
                 </div>
               ))}
             </dl>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -327,9 +337,14 @@ export function InventoryClient({
         ) : (
           <div className="mt-8 rounded-2xl border border-midnight/10 bg-white px-6 py-14 text-center sm:px-12 sm:py-20">
             <p className="eyebrow text-slate">Nothing here yet</p>
-            <p className="mx-auto mt-4 max-w-xl font-display text-[2.9rem] font-bold leading-[0.86] sm:text-[3.8rem]">
-              Nothing matches <span className="signal-underline">that view.</span>
-            </p>
+            <TextReveal
+              as="p"
+              className="mx-auto mt-4 max-w-xl font-display text-[2.9rem] font-bold leading-[0.86] sm:text-[3.8rem]"
+              segments={[
+                { text: "Nothing matches" },
+                { text: "that view.", underline: true },
+              ]}
+            />
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate">
               Clear a filter — or ask Akintunde to source it from China.
             </p>
@@ -357,22 +372,32 @@ export function InventoryClient({
       <section className="bg-midnight text-chalk">
         <div className="shell flex flex-col gap-8 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">
           <div>
-            <p className="eyebrow text-mist">Can&rsquo;t see it here?</p>
-            <h2 className="mt-4 max-w-3xl font-display text-[clamp(2.6rem,5vw,4.6rem)] font-bold leading-[0.85] tracking-[-0.01em]">
-              Tell us what you want.
-              <br />
-              <span className="signal-underline">We&rsquo;ll source it from China.</span>
-            </h2>
+            <Reveal>
+              <p className="eyebrow text-mist">Can&rsquo;t see it here?</p>
+            </Reveal>
+            <TextReveal
+              as="h2"
+              className="mt-4 max-w-3xl font-display text-[clamp(2.6rem,5vw,4.6rem)] font-bold leading-[0.85] tracking-[-0.01em]"
+              segments={[
+                { text: "Tell us what you want.", block: true },
+                {
+                  text: "We\u2019ll source it from China.",
+                  block: true,
+                  underline: true,
+                },
+              ]}
+            />
           </div>
-          <ButtonLink
-            href={sourcingWhatsApp}
-            external
-            icon="whatsapp"
-            variant="light"
-            className="self-start lg:self-auto"
-          >
-            Start a sourcing request
-          </ButtonLink>
+          <Reveal delay={0.1} className="self-start lg:self-auto">
+            <ButtonLink
+              href={sourcingWhatsApp}
+              external
+              icon="whatsapp"
+              variant="light"
+            >
+              Start a sourcing request
+            </ButtonLink>
+          </Reveal>
         </div>
       </section>
     </div>

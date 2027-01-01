@@ -47,18 +47,39 @@ export function VehicleGallery({
   return (
     <div>
       <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-midnight">
-        <Image
-          key={current.src}
-          src={current.src}
-          alt={current.alt}
-          fill
-          loading="eager"
-          fetchPriority={index === 0 ? "high" : "auto"}
-          sizes="(min-width: 1024px) 58vw, 100vw"
-          quality={90}
-          className="object-cover"
-          style={{ objectPosition: current.position ?? "center" }}
-        />
+        <AnimatePresence>
+          <motion.div
+            key={`${current.src}-${index}`}
+            initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={
+              reduce
+                ? undefined
+                : {
+                    opacity: 0,
+                    transition: { duration: 0.25, ease: "easeOut" },
+                  }
+            }
+            transition={
+              reduce
+                ? { duration: 0 }
+                : { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
+            }
+            className="absolute inset-0"
+          >
+            <Image
+              src={current.src}
+              alt={current.alt}
+              fill
+              loading="eager"
+              fetchPriority={index === 0 ? "high" : "auto"}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              quality={90}
+              className="object-cover"
+              style={{ objectPosition: current.position ?? "center" }}
+            />
+          </motion.div>
+        </AnimatePresence>
 
         <button
           type="button"
@@ -172,15 +193,36 @@ export function VehicleGallery({
               className="relative mx-4 min-h-0 flex-1 sm:mx-8"
               onClick={(event) => event.stopPropagation()}
             >
-              <Image
-                key={current.src}
-                src={current.src}
-                alt={current.alt}
-                fill
-                sizes="100vw"
-                quality={92}
-                className="object-contain"
-              />
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={`${current.src}-${index}`}
+                  initial={reduce ? false : { opacity: 0, scale: 1.025 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={
+                    reduce
+                      ? undefined
+                      : {
+                          opacity: 0,
+                          transition: { duration: 0.2, ease: "easeOut" },
+                        }
+                  }
+                  transition={
+                    reduce
+                      ? { duration: 0 }
+                      : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+                  }
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={current.src}
+                    alt={current.alt}
+                    fill
+                    sizes="100vw"
+                    quality={92}
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             <div

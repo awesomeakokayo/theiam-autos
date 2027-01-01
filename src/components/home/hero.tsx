@@ -1,7 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { HeroImage } from "@/components/home/hero-image";
 import { HeroSearch } from "@/components/home/hero-search";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { cars, priceLabel } from "@/data/cars";
 import { site } from "@/data/site";
 
@@ -12,18 +13,7 @@ export function Hero() {
 
   return (
     <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-midnight text-chalk">
-      <div className="absolute inset-0">
-        <Image
-          src="/images/cars/gle-450-front-night.jpg"
-          alt="White Mercedes-Benz GLE 450 photographed at night"
-          fill
-          preload
-          fetchPriority="high"
-          quality={90}
-          sizes="100vw"
-          className="hero-img-anim object-cover object-[58%_center] sm:object-center"
-        />
-      </div>
+      <HeroImage />
 
       {/* Neutral scrims: the photograph supplies the only colour. */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0d] via-[#0a0b0d]/55 to-[#0a0b0d]/25 md:bg-gradient-to-r md:from-[#0a0b0d] md:via-[#0a0b0d]/60 md:to-transparent" />
@@ -48,13 +38,19 @@ export function Hero() {
             <span className="eyebrow">RC {site.rc}</span>
           </p>
 
-          <h1
-            className="hero-anim mt-5 max-w-[11ch] font-display text-[clamp(4rem,9.4vw,9.4rem)] font-bold leading-[0.8] tracking-[-0.012em] text-white"
-            style={{ animationDelay: "160ms" }}
-          >
-            Find a car that moves{" "}
-            <span className="signal-underline whitespace-nowrap">you.</span>
-          </h1>
+          <TextReveal
+            as="h1"
+            delay={0.16}
+            className="mt-5 max-w-[11ch] font-display text-[clamp(4rem,9.4vw,9.4rem)] font-bold leading-[0.8] tracking-[-0.012em] text-white"
+            segments={[
+              { text: "Find a car that moves" },
+              {
+                text: "you.",
+                underline: true,
+                className: "whitespace-nowrap",
+              },
+            ]}
+          />
 
           <div
             className="hero-anim mt-6 flex flex-col gap-5 sm:mt-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10"

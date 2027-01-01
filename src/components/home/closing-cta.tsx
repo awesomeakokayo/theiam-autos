@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionRail } from "@/components/section-rail";
+import { Reveal } from "@/components/ui/reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 
 const paths = [
   {
@@ -21,33 +23,39 @@ export function ClosingCta() {
   return (
     <section className="bg-sodium text-midnight">
       <div className="shell py-16 lg:py-24">
-        <SectionRail
-          index="04"
-          label="Two ways in"
-          trail="Sourcing · Private Garage"
-          tone="sodium"
-        />
+        <Reveal>
+          <SectionRail
+            index="04"
+            label="Two ways in"
+            trail="Sourcing · Private Garage"
+            tone="sodium"
+          />
+        </Reveal>
         <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <h2 className="font-display text-[clamp(3.1rem,6.4vw,6.2rem)] font-bold leading-[0.82]">
-              Not sure where
-              <span className="block">to start?</span>
-            </h2>
+            <TextReveal
+              as="h2"
+              className="font-display text-[clamp(3.1rem,6.4vw,6.2rem)] font-bold leading-[0.82]"
+              segments={[
+                { text: "Not sure where", block: true },
+                { text: "to start?", block: true },
+              ]}
+            />
           </div>
-          <div className="lg:col-span-4 lg:pb-1">
+          <Reveal delay={0.08} className="lg:col-span-4 lg:pb-1">
             <p className="max-w-sm text-base leading-relaxed text-midnight">
               Something specific in mind? Pick a path.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-10 grid gap-x-10 border-t border-midnight/20 md:grid-cols-2">
-          {paths.map((path) => (
-            <Link
-              key={path.href}
-              href={path.href}
-              className="group block border-b border-midnight/20 py-6 md:border-b-0"
-            >
+          {paths.map((path, index) => (
+            <Reveal key={path.href} delay={index * 0.08}>
+              <Link
+                href={path.href}
+                className="group block border-b border-midnight/20 py-6 md:border-b-0"
+              >
               <span className="font-mono text-[0.64rem] font-medium uppercase tracking-[0.16em] text-slate">
                 {path.index}
               </span>
@@ -66,8 +74,9 @@ export function ClosingCta() {
                 >
                   <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
-              </span>
-            </Link>
+                </span>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </div>

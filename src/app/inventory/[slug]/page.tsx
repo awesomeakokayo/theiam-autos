@@ -6,6 +6,8 @@ import { CarCard } from "@/components/car-card";
 import { PassportMark, Stamp } from "@/components/stamp";
 import { StatusPill } from "@/components/status-pill";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Reveal } from "@/components/ui/reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { EnquiryForm } from "@/components/vehicle/enquiry-form";
 import { VehicleGallery } from "@/components/vehicle/gallery";
 import { StickyMobileCta } from "@/components/vehicle/sticky-cta";
@@ -174,10 +176,14 @@ export default async function VehiclePage({ params }: PageProps) {
               Vehicle passport · {car.stockNo}
             </p>
 
-            <h1 className="mt-3 font-display text-[clamp(3rem,5.4vw,5.2rem)] font-bold leading-[0.82] tracking-[-0.01em]">
-              {car.make}
-              <span className="signal-underline block">{car.model}</span>
-            </h1>
+            <TextReveal
+              as="h1"
+              className="mt-3 font-display text-[clamp(3rem,5.4vw,5.2rem)] font-bold leading-[0.82] tracking-[-0.01em]"
+              segments={[
+                { text: car.make },
+                { text: car.model, block: true, underline: true },
+              ]}
+            />
             {car.trim ? (
               <p className="mt-5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-slate">
                 {car.trim} · {car.year}
@@ -273,10 +279,14 @@ export default async function VehiclePage({ params }: PageProps) {
           <div className="flex items-start justify-between gap-6 border-t border-chalk/15 pt-6">
             <div>
               <p className="eyebrow text-mist">The vehicle passport</p>
-              <p className="mt-4 max-w-2xl font-display text-[2.2rem] font-bold leading-[0.92] sm:text-[2.9rem]">
-                Where it came from.{" "}
-                <span className="signal-underline block">How you get it.</span>
-              </p>
+              <TextReveal
+                as="p"
+                className="mt-4 max-w-2xl font-display text-[2.2rem] font-bold leading-[0.92] sm:text-[2.9rem]"
+                segments={[
+                  { text: "Where it came from." },
+                  { text: "How you get it.", block: true, underline: true },
+                ]}
+              />
             </div>
             <Stamp
               className="hidden size-24 text-chalk/75 sm:block"
@@ -344,9 +354,14 @@ export default async function VehiclePage({ params }: PageProps) {
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-7">
             <p className="eyebrow text-slate">In detail</p>
-            <h2 className="mt-5 font-display text-[clamp(2.8rem,4.8vw,4.7rem)] font-bold leading-[0.84]">
-              The full <span className="signal-underline">picture.</span>
-            </h2>
+            <TextReveal
+              as="h2"
+              className="mt-5 font-display text-[clamp(2.8rem,4.8vw,4.7rem)] font-bold leading-[0.84]"
+              segments={[
+                { text: "The full" },
+                { text: "picture.", underline: true },
+              ]}
+            />
 
             <div className="mt-7 space-y-5 text-[1.02rem] leading-relaxed text-slate">
               {car.description.map((paragraph) => (
@@ -381,17 +396,21 @@ export default async function VehiclePage({ params }: PageProps) {
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-midnight/10 bg-white p-6 shadow-[0_1px_2px_rgba(13,14,16,0.04)] sm:p-8">
               <p className="eyebrow text-slate">Provenance</p>
-              <h3 className="mt-4 font-display text-[2.3rem] font-bold leading-[0.9]">
-                {inStock ? (
-                  <>
-                    Here. <span className="signal-underline block">Ready to see.</span>
-                  </>
-                ) : (
-                  <>
-                    From China. <span className="signal-underline block">To your door.</span>
-                  </>
-                )}
-              </h3>
+              <TextReveal
+                as="h3"
+                className="mt-4 font-display text-[2.3rem] font-bold leading-[0.9]"
+                segments={
+                  inStock
+                    ? [
+                        { text: "Here." },
+                        { text: "Ready to see.", block: true, underline: true },
+                      ]
+                    : [
+                        { text: "From China." },
+                        { text: "To your door.", block: true, underline: true },
+                      ]
+                }
+              />
               <p className="mt-4 text-sm leading-relaxed text-slate">
                 {inStock
                   ? "In Nigeria now. Inspect it in Ibadan — walkaround, service file and paperwork."
@@ -459,19 +478,29 @@ export default async function VehiclePage({ params }: PageProps) {
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
             <div className="lg:col-span-5">
               <p className="eyebrow text-mist">Next step</p>
-              <h2 className="mt-5 font-display text-[clamp(3rem,5.4vw,5.2rem)] font-bold leading-[0.82]">
-                {inStock ? (
-                  <>
-                    Reserve it.
-                    <span className="signal-underline block">Or come and see it.</span>
-                  </>
-                ) : (
-                  <>
-                    Tell us what you need.
-                    <span className="signal-underline block">We&rsquo;ll price it clearly.</span>
-                  </>
-                )}
-              </h2>
+              <TextReveal
+                as="h2"
+                className="mt-5 font-display text-[clamp(3rem,5.4vw,5.2rem)] font-bold leading-[0.82]"
+                segments={
+                  inStock
+                    ? [
+                        { text: "Reserve it." },
+                        {
+                          text: "Or come and see it.",
+                          block: true,
+                          underline: true,
+                        },
+                      ]
+                    : [
+                        { text: "Tell us what you need." },
+                        {
+                          text: "We\u2019ll price it clearly.",
+                          block: true,
+                          underline: true,
+                        },
+                      ]
+                }
+              />
               <p className="mt-6 max-w-md text-base leading-relaxed text-chalk/75">
                 {inStock
                   ? "Send a request. Akintunde confirms availability, inspection and reservation directly. No payment is taken here."
@@ -523,9 +552,14 @@ export default async function VehiclePage({ params }: PageProps) {
           <div className="flex flex-wrap items-end justify-between gap-6 border-t border-midnight/15 pt-6">
             <div>
               <p className="eyebrow text-slate">Keep looking</p>
-              <h2 className="mt-4 font-display text-[clamp(2.7rem,4.8vw,4.6rem)] font-bold leading-[0.84]">
-                Similar <span className="signal-underline">vehicles.</span>
-              </h2>
+              <TextReveal
+                as="h2"
+                className="mt-4 font-display text-[clamp(2.7rem,4.8vw,4.6rem)] font-bold leading-[0.84]"
+                segments={[
+                  { text: "Similar" },
+                  { text: "vehicles.", underline: true },
+                ]}
+              />
             </div>
             <ButtonLink href="/inventory" variant="outline" size="sm">
               View all inventory
@@ -533,14 +567,15 @@ export default async function VehiclePage({ params }: PageProps) {
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {similar.map((candidate) => (
-              <CarCard
-                key={candidate.slug}
-                car={candidate}
-                compact
-                aspect="aspect-[4/3]"
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              />
+            {similar.map((candidate, index) => (
+              <Reveal key={candidate.slug} delay={index * 0.06} className="h-full">
+                <CarCard
+                  car={candidate}
+                  compact
+                  aspect="aspect-[4/3]"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                />
+              </Reveal>
             ))}
           </div>
         </div>

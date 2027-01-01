@@ -18,6 +18,7 @@ export function Reveal({
 
   return (
     <motion.div
+      data-reveal
       className={className}
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}

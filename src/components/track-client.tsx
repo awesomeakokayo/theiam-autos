@@ -5,6 +5,9 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, LockKeyhole, MessageSquareText, Route } from "lucide-react";
 import { SectionRail } from "@/components/section-rail";
 import { TrackingTimeline } from "@/components/tracking-timeline";
+import { ImageReveal } from "@/components/ui/image-reveal";
+import { Reveal } from "@/components/ui/reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { demoOrder } from "@/data/process";
 import { generalWhatsApp } from "@/data/site";
 
@@ -67,29 +70,36 @@ export function TrackClient() {
   return (
     <div className="bg-midnight text-chalk">
       <section className="shell pb-20 pt-28 lg:pb-28 lg:pt-36">
-        <SectionRail
-          index="01"
-          label="Track order"
-          trail="Order + phone"
-          tone="dark"
-          className="border-t border-chalk/15 pt-6"
-        />
+        <Reveal>
+          <SectionRail
+            index="01"
+            label="Track order"
+            trail="Order + phone"
+            tone="dark"
+            className="border-t border-chalk/15 pt-6"
+          />
+        </Reveal>
         <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <h1 className="font-display text-[clamp(3.8rem,8.2vw,8rem)] font-bold leading-[0.8]">
-              Follow your
-              <span className="signal-underline block">purchase.</span>
-            </h1>
+            <TextReveal
+              as="h1"
+              className="font-display text-[clamp(3.8rem,8.2vw,8rem)] font-bold leading-[0.8]"
+              segments={[
+                { text: "Follow your" },
+                { text: "purchase.", block: true, underline: true },
+              ]}
+            />
           </div>
-          <div className="lg:col-span-4 lg:pb-1">
+          <Reveal delay={0.1} className="lg:col-span-4 lg:pb-1">
             <p className="max-w-xs text-base leading-relaxed text-chalk/75">
               Every stage, dated and noted.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-5">
+            <Reveal>
             <div className="rounded-2xl border border-chalk/15 bg-midnight-soft p-6 sm:p-8">
               <p className="eyebrow text-mist">Customer lookup</p>
               <h2 className="mt-4 font-display text-[2.5rem] font-semibold leading-[0.86]">
@@ -179,6 +189,7 @@ export function TrackClient() {
                 Prototype lookup — sample order only.
               </p>
             </div>
+            </Reveal>
 
             <ul className="mt-8 border-t border-chalk/15">
               {lookupNotes.map((note) => {
@@ -205,21 +216,23 @@ export function TrackClient() {
             </ul>
           </div>
 
-          <div className="lg:col-span-7">
+          <Reveal delay={0.12} className="lg:col-span-7">
             <div
               aria-live="polite"
               className="overflow-hidden rounded-2xl border border-chalk/15 bg-midnight-soft"
             >
               <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[21/9]">
-                <Image
-                  src={demoOrder.carImage}
-                  alt="White Mercedes-Benz GLE 450 at night"
-                  fill
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                  quality={88}
-                  className="object-cover"
-                  style={{ objectPosition: "center 42%" }}
-                />
+                <ImageReveal>
+                  <Image
+                    src={demoOrder.carImage}
+                    alt="White Mercedes-Benz GLE 450 at night"
+                    fill
+                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    quality={88}
+                    className="object-cover"
+                    style={{ objectPosition: "center 42%" }}
+                  />
+                </ImageReveal>
                 <div className="absolute inset-0 bg-gradient-to-t from-midnight-soft via-midnight-soft/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -267,7 +280,7 @@ export function TrackClient() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

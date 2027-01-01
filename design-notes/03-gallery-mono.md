@@ -66,9 +66,10 @@ Unchanged from Route, and still one of the strongest parts of the identity: **Ba
 ## Motion
 
 1. **One cinematic move** — the pinned Arrival sequence on the homepage; natural scroll, never hijacked; snap-style carousel on mobile.
-2. **Everything else snaps** — 180–320ms decelerating transitions on hover, focus, gallery and timeline states; no bounce, no ambient motion, no preloader.
-3. **Reduced motion is a state** — `Reveal` starts visible and the pinned sequence collapses to static cards under `prefers-reduced-motion`; content is never hidden behind animation.
-4. **No video tax** — no autoplay video; sized, lazy-loaded images for Nigerian mobile data.
+2. **Quiet reveals around it** — display headings rise word by word (`TextReveal`, 55ms stagger, 0.72s expo ease, one viewport observer per heading); editorial and car photography settles from a gentle 1.06 crop (`ImageReveal`, 1.35s, no opacity fade); the hero image settles 1.12 → 1.04 and drifts 0 → 14% with scroll; the vehicle gallery crossfades with a 1.04 → 1 settle. All viewport-triggered once, transform/opacity only, no layout reads or ambient loops.
+3. **Everything else snaps** — 180–320ms decelerating transitions on hover, focus, gallery controls and timeline states; no bounce, no preloader.
+4. **Reduced motion is a state** — `Reveal`, `TextReveal`, `ImageReveal` and `HeroImage` render static under `prefers-reduced-motion`; a `[data-reveal]` CSS override plus a `<noscript>` style keep content visible even before hydration or without JavaScript. Content is never hidden behind animation.
+5. **No video tax** — no autoplay video; sized, lazy-loaded images for Nigerian mobile data.
 
 ## Copy discipline
 
@@ -87,6 +88,7 @@ Every page was trimmed: each word and sentence must earn its place. Each page le
 | 7 | Mobile Private Garage input and vehicle spec underline overflowed / collided | Input now `w-full sm:flex-1`; `.route-rule` no longer stretches; spec meta spacing opened up |
 | 8 | Pluralisation bug in inventory result count ("1 vehicles match") | Fixed singular/plural copy |
 | 9 | Search dock active state drew a harsh rectangular ring inside the pill: the unlayered global `:focus-visible` rule beat Tailwind's focus utilities | Moved the default focus rule into `@layer base` so components can refine it; the active dock field is now a rounded chalk pill with a 2px inset ink frame and ink icon/label, and the dark submit button takes an offset ink ring |
+| 10 | The static Gallery Mono pass read clean but flat: display type, car photography and the hero all arrived the same way | Added the subtle Framer Motion layer — word-level heading reveals, image settle reveals, hero parallax and gallery crossfade — while keeping the pinned Arrival sequence as the one cinematic move and preserving reduced-motion/no-JS fallbacks |
 
 ## QA (this pass)
 
@@ -96,7 +98,8 @@ Every page was trimmed: each word and sentence must earn its place. Each page le
 - Focused colour-contrast axe pass across 8 routes — **0 violations**. (The former `/design` board was removed from the public routes; its swatch-caption contrast fix was verified before removal.)
 - Flow script (`scripts/verify-flows.mjs`) on the production build — **28/28**: hero search → inventory URL sync, result count, clear filters, China chip, empty state + reset, Private Garage validation/success, vehicle enquiry validation/success on mobile, track demo lookup and empty lookup error, mobile menu open/scroll-lock/Escape/navigate-close/reset, and removal of the old `/design` route (404, no links or copy left).
 - Search dock focus states checked on desktop and mobile (`scripts/shoot-search-states.mjs`): input, collection select and submit button each show a clear, on-brand ring with no rectangular browser outline.
-- Screenshots archived locally in `shots/` (`gm-*.jpg`, `search-focus-*.png`); the folder is git-ignored and not part of the deployed app.
+- Motion pass checks on the production build: after walking 8 routes at 1440/390, every `[data-reveal]` element settles visible; `prefers-reduced-motion` and JavaScript-disabled runs leave no reveal content hidden; gallery main and modal photos crossfade, settle to one image, and Escape still closes the modal.
+- Screenshots archived locally in `shots/` (`gm-*.jpg`, `search-focus-*.png`, `motion-*.jpg`); the folder is git-ignored and not part of the deployed app.
 
 ## Still needed before launch
 

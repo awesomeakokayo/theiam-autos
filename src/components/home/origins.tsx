@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PassportMark } from "@/components/stamp";
 import { SectionRail } from "@/components/section-rail";
+import { ImageReveal } from "@/components/ui/image-reveal";
 import { Reveal } from "@/components/ui/reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { cn } from "@/lib/utils";
 
 const origins = [
@@ -62,27 +64,31 @@ export function Origins() {
             trail="CN · UK · NG → IBADAN"
             className="border-t border-midnight/15 pt-6"
           />
-          <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <h2 className="font-display text-[clamp(3rem,6.4vw,6rem)] font-bold leading-[0.83] tracking-[-0.01em]">
-                Three origins.
-                <span className="signal-underline block">One standard.</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-5 lg:pb-1">
-              <p className="max-w-md text-base leading-relaxed text-slate">
-                The origin decides how you buy it.
-              </p>
-              <Link
-                href="/inventory"
-                className="link-underline mt-5 inline-flex items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-midnight"
-              >
-                View the full collection
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
         </Reveal>
+        <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <TextReveal
+              as="h2"
+              className="font-display text-[clamp(3rem,6.4vw,6rem)] font-bold leading-[0.83] tracking-[-0.01em]"
+              segments={[
+                { text: "Three origins." },
+                { text: "One standard.", block: true, underline: true },
+              ]}
+            />
+          </div>
+          <Reveal delay={0.08} className="lg:col-span-5 lg:pb-1">
+            <p className="max-w-md text-base leading-relaxed text-slate">
+              The origin decides how you buy it.
+            </p>
+            <Link
+              href="/inventory"
+              className="link-underline mt-5 inline-flex items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-midnight"
+            >
+              View the full collection
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </Reveal>
+        </div>
 
         <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">
           {origins.map((origin, index) => (
@@ -99,14 +105,16 @@ export function Origins() {
                       origin.aspect,
                     )}
                   >
-                    <Image
-                      src={origin.image}
-                      alt={origin.alt}
-                      fill
-                      sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                      style={{ objectPosition: origin.position }}
-                    />
+                    <ImageReveal delay={index * 0.06}>
+                      <Image
+                        src={origin.image}
+                        alt={origin.alt}
+                        fill
+                        sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                        style={{ objectPosition: origin.position }}
+                      />
+                    </ImageReveal>
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/55 via-transparent to-midnight/20" />
 
                     <span className="absolute left-3 top-3">

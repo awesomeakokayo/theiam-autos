@@ -202,17 +202,6 @@ img {
   }
 }
 
-@keyframes hero-image-in {
-  from {
-    opacity: 0;
-    transform: scale(1.05);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @keyframes soft-pulse {
   0%,
   100% {
@@ -232,10 +221,6 @@ img {
     animation: hero-rise 0.8s var(--ease-out-expo) both;
   }
 
-  .hero-img-anim {
-    animation: hero-image-in 1.7s var(--ease-out-expo) both;
-  }
-
   .scroll-cue-line {
     animation: soft-pulse 1.8s ease-in-out infinite;
   }
@@ -244,6 +229,11 @@ img {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *,
